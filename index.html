@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Super Car Collection</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#020617,#0f172a,#1e293b);
+color:white;
+overflow-x:hidden;
+}
+
+/* PARTICLES */
+
+#particles{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* LOGIN */
+
+#loginPage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:black;
+}
+
+.loginBox{
+background:#111827;
+padding:40px;
+border-radius:10px;
+box-shadow:0 0 20px cyan;
+text-align:center;
+}
+
+.loginBox input{
+display:block;
+margin:10px auto;
+padding:10px;
+width:220px;
+border:none;
+border-radius:5px;
+}
+
+.loginBox button{
+padding:10px 20px;
+background:#2563eb;
+border:none;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+/* MAIN */
+
+#mainSite{
+display:none;
+}
+
+/* HEADER */
+
+.header{
+text-align:center;
+padding:25px;
+background:#020617;
+border-bottom:3px solid #2563eb;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+background:#111827;
+position:sticky;
+top:0;
+z-index:1000;
+padding:10px;
+}
+
+.navbar a{
+color:white;
+padding:12px 20px;
+text-decoration:none;
+font-weight:bold;
+border-radius:6px;
+border:1px solid cyan;
+
+box-shadow:
+0 0 5px cyan,
+0 0 10px cyan;
+
+transition:0.3s;
+}
+
+.navbar a:hover{
+background:#020617;
+box-shadow:
+0 0 10px cyan,
+0 0 25px cyan,
+0 0 40px cyan;
+transform:scale(1.1);
+}
+
+/* LOGOUT */
+
+.logoutBtn{
+padding:8px 18px;
+background:black;
+color:white;
+border:2px solid cyan;
+border-radius:6px;
+cursor:pointer;
+
+box-shadow:
+0 0 5px cyan,
+0 0 15px cyan,
+0 0 25px cyan;
+}
+
+/* SEARCH */
+
+.search{
+text-align:center;
+margin:20px;
+}
+
+.search input{
+padding:10px;
+width:300px;
+border-radius:5px;
+border:none;
+}
+
+/* SLIDER */
+
+.slider{
+width:80%;
+margin:auto;
+}
+
+.slide{
+width:100%;
+display:none;
+border-radius:10px;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.car{
+background:#1e293b;
+padding:20px;
+border-radius:15px;
+text-align:center;
+transition:0.4s;
+}
+
+.car:hover{
+transform:scale(1.05);
+}
+
+.car img{
+width:100%;
+border-radius:10px;
+transition:0.4s;
+}
+
+.car img:hover{
+transform:scale(1.2);
+}
+
+.neon{
+box-shadow:
+0 0 5px cyan,
+0 0 10px cyan,
+0 0 20px cyan,
+0 0 40px cyan;
+}
+
+.title{
+text-align:center;
+font-size:30px;
+margin-top:40px;
+}
+
+/* TABLE */
+
+.specChart{
+width:90%;
+margin:auto;
+margin-top:40px;
+border-collapse:collapse;
+background:#111827;
+border-left:6px solid cyan;
+border-right:6px solid cyan;
+box-shadow:
+0 0 10px cyan,
+0 0 30px cyan,
+0 0 60px cyan;
+}
+
+.specChart th,.specChart td{
+padding:12px;
+border:1px solid #334155;
+text-align:center;
+}
+
+.specChart th{
+color:cyan;
+background:#020617;
+}
+
+.footer{
+text-align:center;
+padding:15px;
+background:#020617;
+border-top:3px solid #2563eb;
+}
+
+</style>
+
+<script>
+
+var index=0;
+
+/* LOGIN */
+
+function login(){
+
+var user=document.getElementById("username").value;
+var pass=document.getElementById("password").value;
+var age=document.getElementById("age").value;
+
+if(user!="" && pass!="" && age>=10){
+
+document.getElementById("loginPage").style.display="none";
+document.getElementById("mainSite").style.display="block";
+
+}else{
+
+alert("Enter valid username password and age");
+
+}
+
+}
+
+/* LOGOUT */
+
+function logout(){
+
+document.getElementById("mainSite").style.display="none";
+document.getElementById("loginPage").style.display="flex";
+
+}
+
+/* SLIDER AUTO */
+
+function slider(){
+
+var slides=document.getElementsByClassName("slide");
+
+for(var i=0;i<slides.length;i++){
+slides[i].style.display="none";
+}
+
+index++;
+if(index>slides.length){index=1;}
+
+slides[index-1].style.display="block";
+
+setTimeout(slider,3000);
+
+}
+
+/* NEXT SLIDE */
+
+function nextSlide(){
+
+var slides=document.getElementsByClassName("slide");
+
+for(var i=0;i<slides.length;i++){
+slides[i].style.display="none";
+}
+
+index++;
+if(index>slides.length){index=1;}
+
+slides[index-1].style.display="block";
+
+}
+
+/* PREVIOUS SLIDE */
+
+function prevSlide(){
+
+var slides=document.getElementsByClassName("slide");
+
+for(var i=0;i<slides.length;i++){
+slides[i].style.display="none";
+}
+
+index--;
+if(index<1){index=slides.length;}
+
+slides[index-1].style.display="block";
+
+}
+
+/* SEARCH */
+
+function searchCar(){
+
+var input=document.getElementById("search").value.toLowerCase();
+var cars=document.getElementsByClassName("car");
+
+for(var i=0;i<cars.length;i++){
+
+var text=cars[i].innerText.toLowerCase();
+
+if(text.includes(input)){
+cars[i].style.display="block";
+}else{
+cars[i].style.display="none";
+}
+
+}
+
+}
+
+/* VOICE */
+
+function speakInfo(text){
+
+var speech=new SpeechSynthesisUtterance();
+speech.text=text;
+speech.lang="en-US";
+
+window.speechSynthesis.cancel();
+window.speechSynthesis.speak(speech);
+
+}
+
+/* KEYBOARD CONTROLS */
+
+document.addEventListener("keydown",function(e){
+
+if(e.key==="Enter"){
+login();
+}
+
+if(e.key==="Escape"){
+logout();
+}
+
+if(e.key==="ArrowRight"){
+nextSlide();
+}
+
+if(e.key==="ArrowLeft"){
+prevSlide();
+}
+
+if(e.key==="/"){
+document.getElementById("search").focus();
+}
+
+if(e.key==="1.0"){
+location.href="#home";
+}
+
+if(e.key==="2.0"){
+location.href="#cars";
+}
+
+if(e.key==="3.0"){
+location.href="#specs";
+}
+
+});
+
+/* PARTICLES */
+
+window.onload=function(){
+
+slider();
+
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+for(let i=0;i<120;i++){
+
+particles.push({
+
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2,
+d:Math.random()*1
+
+});
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="white";
+
+particles.forEach(p=>{
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+
+p.y+=p.d;
+
+if(p.y>canvas.height)p.y=0;
+
+});
+
+requestAnimationFrame(draw);
+
+}
+
+draw();
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<div id="loginPage">
+<div class="loginBox">
+
+<h2>Login</h2>
+
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<input type="number" id="age" placeholder="Age">
+
+<button onclick="login()">Login</button>
+
+</div>
+</div>
+
+<div id="mainSite">
+
+<div class="header">
+<h1>Abhishek_E.Kohali Super Car Collection</h1>
+<p>Explore the World's Famous Cars</p>
+</div>
+
+<div class="navbar">
+<a href="#home">Home</a>
+<a href="#cars">Cars</a>
+<a href="#specs">Specifications</a>
+<button class="logoutBtn" onclick="logout()">Logout</button>
+</div>
+
+<div id="home">
+
+<div class="slider">
+<img class="slide" src="BMW.jpeg">
+<img class="slide" src="mustang.jpg">
+<img class="slide" src="porsche.avif">
+<img class="slide" src="dodge car.jpg">
+</div>
+
+</div>
+
+<div class="search">
+<input type="text" id="search" onkeyup="searchCar()" placeholder="Search Cars...">
+</div>
+
+<h2 class="title" id="cars">Sports Cars</h2>
+
+<div class="grid">
+
+<div class="car">
+<h2>BMW M4</h2>
+<img class="neon" src="BMW.jpeg" onmouseover="speakInfo('BMW M4 twin turbo sports car')">
+<p>Price: $75,000</p>
+<p>Top Speed: 250 km/h</p>
+</div>
+
+<div class="car">
+<h2>Ford Mustang</h2>
+<img class="neon" src="mustang.jpg" onmouseover="speakInfo('Ford Mustang powerful V8 muscle car')">
+<p>Price: $55,000</p>
+<p>Top Speed: 290 km/h</p>
+</div>
+
+<div class="car">
+<h2>Porsche 911 Turbo</h2>
+<img class="neon" src="porsche.avif" onmouseover="speakInfo('Porsche nine eleven turbo German sports car')">
+<p>Price: $170,000</p>
+<p>Top Speed: 330 km/h</p>
+</div>
+
+</div>
+
+<h2 class="title">Car Specification Chart</h2>
+
+<table class="specChart" id="specs">
+
+<tr>
+<th>Car</th>
+<th>Engine</th>
+<th>Horsepower</th>
+<th>Top Speed</th>
+</tr>
+
+<tr>
+<td>BMW M4</td>
+<td>3.0L Twin Turbo</td>
+<td>503 HP</td>
+<td>250 km/h</td>
+</tr>
+
+<tr>
+<td>Ford Mustang</td>
+<td>5.0L V8</td>
+<td>480 HP</td>
+<td>290 km/h</td>
+</tr>
+
+<tr>
+<td>Porsche 911 Turbo</td>
+<td>3.8L Twin Turbo</td>
+<td>640 HP</td>
+<td>330 km/h</td>
+</tr>
+
+</table>
+
+<div class="footer">
+<p>© 2026 Car Collection Website</p>
+<p>Contact: +9011767213</p>
+</div>
+
+</div>
+
+</body>
+</html>
